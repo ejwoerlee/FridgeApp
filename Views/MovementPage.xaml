@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FridgeApp.Views.MovementPage"
+             Title="In / Uit de koelkast">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Product"
+                   FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Products}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedProduct}" />
+
+            <Label Text="{Binding SelectedProduct.StockAmount, StringFormat='Huidige voorraad: {0}'}" />
+
+            <Label Text="Datum"
+                   FontAttributes="Bold" />
+            <DatePicker Date="{Binding MovementDate}" />
+
+            <Label Text="Aantal"
+                   FontAttributes="Bold" />
+            <Entry Text="{Binding Amount}" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="In de koelkast"
+                        ImageSource="fridge_add.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding AddCommand}" />
+
+                <Button Text="Uit de koelkast"
+                        ImageSource="fridge_remove.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding RetrieveCommand}" />
+            </HorizontalStackLayout>
+
+            <Button Text="Nieuw"
+                    ImageSource="refresh.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding NewMovementCommand}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="DarkRed" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

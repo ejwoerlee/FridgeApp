@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FridgeApp.Views.ProductsPage"
+             Title="Producten">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Producten"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding Products}"
+                            SelectedItem="{Binding SelectedProduct}"
+                            SelectionMode="Single"
+                            HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label Text="{Binding ProductType.Name}" FontSize="12" />
+                                <Label Text="{Binding Description}" FontSize="12" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding StockAmount, StringFormat='Voorraad: {0}'}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Bewerken"
+                   FontAttributes="Bold" />
+            <Entry Placeholder="Naam"
+                   Text="{Binding SelectedProduct.Name}" />
+            <Editor Placeholder="Omschrijving"
+                    AutoSize="TextChanges"
+                    HeightRequest="90"
+                    Text="{Binding SelectedProduct.Description}" />
+
+            <Picker ItemsSource="{Binding ProductTypes}"
+                    ItemDisplayBinding="{Binding Name}"
+                    SelectedItem="{Binding SelectedProductType}" />
+
+            <Entry Placeholder="Voorraad"
+                   Keyboard="Numeric"
+                   Text="{Binding SelectedProduct.StockAmount}" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Nieuw"
+                        ImageSource="add.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding NewCommand}" />
+                <Button Text="Opslaan"
+                        ImageSource="save.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding SaveCommand}" />
+            </HorizontalStackLayout>
+
+            <Button Text="Verwijderen"
+                    ImageSource="delete.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding DeleteCommand}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="DarkRed" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

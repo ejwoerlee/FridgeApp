@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FridgeApp.Views.HomePage"
+             Title="Start">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="In de koelkast"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Button Text="In de koelkast"
+                    ImageSource="fridge_add.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding OpenMovementCommand}" />
+
+            <Button Text="Uit de koelkast"
+                    ImageSource="fridge_remove.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding OpenProductsCommand}" />
+
+            <Button Text="Overzicht"
+                    ImageSource="overview.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding OpenReportCommand}" />
+
+            <Button Text="Onderhoud"
+                    ImageSource="maintenance.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding OpenMaintenanceCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

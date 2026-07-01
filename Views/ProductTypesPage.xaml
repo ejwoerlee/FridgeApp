@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FridgeApp.Views.ProductTypesPage"
+             Title="Productsoorten">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Productsoorten"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding ProductTypes}"
+                            SelectedItem="{Binding SelectedProductType}"
+                            SelectionMode="Single"
+                            HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Bewerken"
+                   FontAttributes="Bold" />
+            <Entry Placeholder="Naam"
+                   Text="{Binding SelectedProductType.Name}" />
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Nieuw"
+                        ImageSource="add.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding NewCommand}" />
+                <Button Text="Opslaan"
+                        ImageSource="save.svg"
+                        Style="{StaticResource PrimaryActionButton}"
+                        HorizontalOptions="FillAndExpand"
+                        Command="{Binding SaveCommand}" />
+            </HorizontalStackLayout>
+
+            <Button Text="Verwijderen"
+                    ImageSource="delete.svg"
+                    Style="{StaticResource PrimaryActionButton}"
+                    Command="{Binding DeleteCommand}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="DarkRed" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
